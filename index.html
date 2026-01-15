@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شراء خدمات دولية - PayEverything</title>
+<style>
+body {font-family: 'Tahoma', sans-serif; background:#f4f6f9; margin:0; padding:0;}
+header {background:#2563eb; color:white; text-align:center; padding:20px;}
+.container {max-width:900px; margin:40px auto; text-align:center;}
+h1 {margin-bottom:40px;}
+.cards {display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px;}
+.card {background:white; border-radius:16px; padding:30px 20px; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,0.08); transition: all 0.3s ease;}
+.card:hover {transform: translateY(-6px); box-shadow:0 12px 30px rgba(0,0,0,0.15);}
+.icon {font-size:50px; margin-bottom:20px;}
+.title {font-size:18px; font-weight:bold; margin-bottom:10px;}
+.desc {font-size:14px; color:#666;}
+.hidden {display:none;}
+input, select, textarea {width:100%; padding:10px; margin-top:8px; border:1px solid #ccc; border-radius:6px;}
+button {padding:12px; width:100%; margin-top:15px; border:none; border-radius:8px; font-size:16px; cursor:pointer;}
+.btn-primary {background:#2563eb; color:white;}
+.btn-success {background:#16a34a; color:white;}
+</style>
+</head>
+<body>
+<header>
+<h1>PayEverything – شراء خدمات دولية</h1>
+</header>
+<div class="container">
+
+<!-- STEP 1: اختيار نوع الخدمة -->
+<div id="step1" class="cards">
+    <div class="card" onclick="nextStep('step2','كتاب / ملف رقمي')">
+        <div class="icon">📘</div>
+        <div class="title">كتاب / ملف رقمي</div>
+        <div class="desc">شراء كتب ومراجع أو ملفات تعليمية</div>
+    </div>
+    <div class="card" onclick="nextStep('step2','اشتراك رقمي')">
+        <div class="icon">💳</div>
+        <div class="title">اشتراك رقمي</div>
+        <div class="desc">LinkedIn – Coursera – ChatGPT …</div>
+    </div>
+    <div class="card" onclick="nextStep('step2','خدمة تقنية')">
+        <div class="icon">🛰️</div>
+        <div class="title">خدمة تقنية</div>
+        <div class="desc">Starlink – VPS – Domain – Hosting …</div>
+    </div>
+    <div class="card" onclick="nextStep('step2','اختبار دولي')">
+        <div class="icon">🧪</div>
+        <div class="title">امتحان / اختبار دولي</div>
+        <div class="desc">GRE – TOEFL – IELTS …</div>
+    </div>
+    <div class="card" onclick="nextStep('step2','برنامج / تطبيق')">
+        <div class="icon">💻</div>
+        <div class="title">برنامج / تطبيق</div>
+        <div class="desc">مثل تطبيق فورمات أو أدوات رقمية أخرى</div>
+    </div>
+</div>
+
+<!-- STEP 2: إدخال تفاصيل الخدمة -->
+<div id="step2" class="card hidden">
+    <h2>تفاصيل الخدمة</h2>
+    <p id="selectedType"></p>
+    <label>اسم الخدمة / التطبيق:</label>
+    <input type="text" id="serviceName" placeholder="مثال: Format Pro">
+    <label>رابط التحميل / الموقع الرسمي:</label>
+    <input type="text" id="serviceLink" placeholder="https://...">
+    <label>نسخة / تفاصيل إضافية:</label>
+    <input type="text" id="serviceVersion" placeholder="Windows / Mac / Online">
+    <label>ملاحظات إضافية:</label>
+    <textarea id="serviceNote" rows="3" placeholder="مثال: نسخة مع ترخيص رسمي"></textarea>
+    <button class="btn-primary" onclick="nextStep('step3')">التالي: مراجعة السعر</button>
+</div>
+
+<!-- STEP 3: مراجعة السعر -->
+<div id="step3" class="card hidden">
+    <h2>مراجعة السعر</h2>
+    <p>سعر الخدمة بالدولار: <b>$50</b></p>
+    <p>سعر الصرف الحالي: <b>600 ج.س / دولار</b></p>
+    <p>العمولة: <b>10%</b></p>
+    <p>الإجمالي بالجنيه السوداني: <b>33,000 ج.س</b></p>
+    <button class="btn-success" onclick="nextStep('step4')">أوافق وأتابع الدفع</button>
+</div>
+
+<!-- STEP 4: الدفع -->
+<div id="step4" class="card hidden">
+    <h2>الدفع</h2>
+    <label>اختر طريقة الدفع:</label>
+    <select id="payMethod" onchange="toggleBankFields()">
+        <option value="bank">بنكك</option>
+        <option value="fawry">فوري</option>
+    </select>
+
+    <div id="bankFields">
+        <label>رقم العملية:</label>
+        <input type="text" id="payTx" placeholder="رقم العملية">
+        <label>المبلغ المدفوع:</label>
+        <input type="number" id="payAmount" placeholder="المبلغ بالجنيه">
+        <label>رفع صورة الإشعار:</label>
+        <input type="file" id="payReceipt" accept="image/*">
+    </div>
+
+    <button class="btn-primary" onclick="submitPayment()">إرسال إشعار الدفع</button>
+</div>
+
+<!-- STEP 5: التنفيذ -->
+<div id="step5" class="card hidden">
+    <h2>تنفيذ الطلب</h2>
+    <p>بعد التحقق من الدفع، سيتم شراء / تفعيل الخدمة وتسليمها لك.</p>
+    <button class="btn-success" onclick="nextStep('step6')">تم التنفيذ / استلام الخدمة</button>
+</div>
+
+<!-- STEP 6: الانتهاء -->
+<div id="step6" class="card hidden">
+    <h2>تمت الخدمة بنجاح ✅</h2>
+    <p>تم تسليم الخدمة الرقمية بنجاح. شكراً لاستخدامك PayEverything!</p>
+</div>
+
+</div>
+
+<script>
+function nextStep(stepId,type=''){
+    document.querySelectorAll('.card, .cards').forEach(el=> el.classList.add('hidden'));
+    if(stepId==='step2' && type!==''){
+        document.getElementById('selectedType').innerText = 'نوع الخدمة المختار: '+type;
+    }
+    document.getElementById(stepId).classList.remove('hidden');
+}
+
+function toggleBankFields() {
+    const method = document.getElementById('payMethod').value;
+    const bankFields = document.getElementById('bankFields');
+    bankFields.style.display = (method==='bank' || method==='fawry') ? 'block':'none';
+}
+
+function submitPayment() {
+    const method = document.getElementById('payMethod').value;
+    const tx = document.getElementById('payTx').value;
+    const amount = document.getElementById('payAmount').value;
+    const receipt = document.getElementById('payReceipt').files[0];
+    if(!tx || !amount || !receipt){
+        alert('يرجى ملء جميع الحقول ورفع صورة الإشعار.');
+        return;
+    }
+    alert(`تم إرسال إشعار الدفع بنجاح ✅\nطريقة الدفع: ${method}\nرقم العملية: ${tx}\nالمبلغ: ${amount} ج.س`);
+    nextStep('step5');
+}
+</script>
+</body>
+</html>
